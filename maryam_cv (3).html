@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Maryam Fatima — CV</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #fff;
+      color: #111;
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-weight: 300;
+      font-size: 14px;
+      line-height: 1.75;
+    }
+
+    .page {
+      max-width: 820px;
+      margin: 40px auto;
+      padding: 0 32px 60px;
+    }
+
+    /* ── HEADER ── */
+    header {
+      padding-bottom: 28px;
+      border-bottom: 2px solid #111;
+      margin-bottom: 36px;
+    }
+
+    .name {
+      font-family: 'Playfair Display', serif;
+      font-size: 52px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.05;
+      color: #111;
+    }
+
+    .name em {
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    .tagline {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #666;
+      margin-top: 10px;
+    }
+
+    .contact-row {
+      margin-top: 14px;
+      font-size: 13px;
+      color: #444;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 24px;
+    }
+
+    .contact-row a {
+      color: #111;
+      text-decoration: none;
+      border-bottom: 1px solid #ccc;
+    }
+
+    /* ── SECTIONS ── */
+    section {
+      margin-bottom: 36px;
+    }
+
+    .section-title {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: #111;
+      border-bottom: 1px solid #ccc;
+      padding-bottom: 6px;
+      margin-bottom: 18px;
+    }
+
+    /* ── ABOUT ── */
+    .about-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 17px;
+      font-weight: 400;
+      line-height: 1.8;
+      color: #222;
+    }
+
+    /* ── EXPERIENCE ── */
+    .exp-item {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 20px;
+      padding: 14px 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    .exp-item:last-child { border-bottom: none; }
+
+    .exp-left {
+      font-size: 12px;
+      color: #888;
+      padding-top: 2px;
+      text-align: right;
+    }
+
+    .exp-company {
+      display: block;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #333;
+      margin-top: 4px;
+    }
+
+    .exp-role {
+      font-family: 'Playfair Display', serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: #111;
+      margin-bottom: 6px;
+    }
+
+    .exp-desc {
+      font-size: 13px;
+      color: #555;
+      line-height: 1.75;
+    }
+
+    /* ── EDUCATION ── */
+    .edu-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 12px 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    .edu-item:last-child { border-bottom: none; }
+
+    .edu-degree {
+      font-family: 'Playfair Display', serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: #111;
+    }
+
+    .edu-school {
+      font-size: 12px;
+      color: #888;
+      margin-top: 3px;
+    }
+
+    .edu-year {
+      font-size: 12px;
+      color: #aaa;
+      white-space: nowrap;
+      padding-top: 3px;
+    }
+
+    /* ── SKILLS ── */
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .skill-pill {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #111;
+      border: 1px solid #aaa;
+      padding: 5px 14px;
+    }
+
+    /* ── MAP ── */
+    .map-wrap {
+      border: 1px solid #ccc;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .map-wrap iframe {
+      display: block;
+      width: 100%;
+      height: 280px;
+      border: 0;
+    }
+
+    .live-here-pin {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .live-here-bubble {
+      background: #111;
+      color: #fff;
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      padding: 5px 12px;
+      white-space: nowrap;
+      border-radius: 2px;
+    }
+
+    .live-here-bubble::after {
+      content: '';
+      display: block;
+      width: 0; height: 0;
+      margin: 0 auto;
+      border-left: 6px solid transparent;
+      border-right: 6px solid transparent;
+      border-top: 7px solid #111;
+    }
+
+    .live-here-dot {
+      width: 10px; height: 10px;
+      background: #e53935;
+      border: 2px solid #fff;
+      border-radius: 50%;
+      margin-top: -1px;
+      box-shadow: 0 0 0 2px #e53935;
+    }
+
+    .map-label {
+      padding: 10px 14px;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #444;
+      background: #fff;
+      border-top: 1px solid #ddd;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      margin-top: 40px;
+      padding-top: 16px;
+      border-top: 2px solid #111;
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #aaa;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    footer strong {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 13px;
+      color: #111;
+      text-transform: none;
+      letter-spacing: 0;
+      font-weight: 400;
+    }
+
+    @media (max-width: 600px) {
+      .name { font-size: 36px; }
+      .exp-item { grid-template-columns: 1fr; }
+      .exp-left { text-align: left; }
+      .edu-item { flex-direction: column; gap: 4px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- HEADER -->
+  <header>
+    <h1 class="name">Maryam Fatima</h1>
+    <p class="tagline">Etsy Seller &nbsp;·&nbsp; Shopify Designer &nbsp;·&nbsp; Digital Marketer &nbsp;·&nbsp; Artist</p>
+    <div class="contact-row">
+      <span>📍 Daska, Punjab, Pakistan</span>
+      <a href="mailto:maryamlatif0x@gmail.com">maryamlatif0x@gmail.com</a>
+      <a href="tel:+923466606613">0346 6606613</a>
+    </div>
+  </header>
+
+  <!-- PROFILE -->
+  <section>
+    <p class="section-title">Profile</p>
+    <p class="about-text">
+      I help people build and grow their online stores. I've managed Etsy shops, designed Shopify stores, and worked closely with products from idea to sale. I'm also passionate about art—especially calligraphy—which brings a creative edge to my work. Currently, I offer eCommerce and digital marketing services on Fiverr, blending creativity with real marketplace experience.
+    </p>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section>
+    <p class="section-title">Experience</p>
+
+    <div class="exp-item">
+      <div class="exp-left">
+        <span>Present</span>
+        <span class="exp-company">Fiverr</span>
+      </div>
+      <div>
+        <p class="exp-role">Freelance eCommerce Services</p>
+        <p class="exp-desc">
+          Offering professional Etsy shop management, Shopify store design, and digital marketing services to clients worldwide via Fiverr. Services include product listing optimization, store setup, SEO strategy, and branding for eCommerce businesses.
+        </p>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-left">
+        <span>Experience</span>
+        <span class="exp-company">Etsy</span>
+      </div>
+      <div>
+        <p class="exp-role">Etsy Shop Manager</p>
+        <p class="exp-desc">
+          Managed Etsy shop operations including product listings, SEO-optimized titles and tags, customer communication, order fulfillment, and shop analytics to drive visibility and sales.
+        </p>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-left">
+        <span>Experience</span>
+        <span class="exp-company">Shopify</span>
+      </div>
+      <div>
+        <p class="exp-role">Shopify Store Designer</p>
+        <p class="exp-desc">
+          Designed and built Shopify storefronts for eCommerce clients, handling theme customization, product page layout, branding alignment, and basic store configuration for a smooth customer experience.
+        </p>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- SKILLS -->
+  <section>
+    <p class="section-title">Skills</p>
+    <div class="skills-list">
+      <span class="skill-pill">Calligraphy</span>
+      <span class="skill-pill">Etsy Management</span>
+      <span class="skill-pill">Shopify Design</span>
+      <span class="skill-pill">Digital Marketing</span>
+      <span class="skill-pill">eCommerce</span>
+      <span class="skill-pill">SEO</span>
+      <span class="skill-pill">Fiverr Freelancing</span>
+      <span class="skill-pill">Visual Arts</span>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section>
+    <p class="section-title">Education</p>
+
+    <div class="edu-item">
+      <div>
+        <p class="edu-degree">BS Computer Science — 2nd Semester</p>
+        <p class="edu-school">Govt. Graduate College, Pasrur</p>
+      </div>
+      <span class="edu-year">Ongoing</span>
+    </div>
+
+    <div class="edu-item">
+      <div>
+        <p class="edu-degree">FSc Pre-Medical</p>
+        <p class="edu-school">Punjab College, Pasrur</p>
+      </div>
+      <span class="edu-year">Completed</span>
+    </div>
+
+    <div class="edu-item">
+      <div>
+        <p class="edu-degree">Matric</p>
+        <p class="edu-school">Allied School, Pasrur</p>
+      </div>
+      <span class="edu-year">Completed</span>
+    </div>
+
+  </section>
+
+  <!-- LOCATION -->
+  <section>
+    <p class="section-title">Location</p>
+    <div class="map-wrap">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3403.6!2d74.370281!3d32.328307!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzLCsDE5JzQyLjAiTiA3NMKwMjInMTMuMCJF!5e0!3m2!1sen!2s!4v1710000000001"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+      <div class="live-here-pin">
+        <div class="live-here-bubble">📍 I live here</div>
+        <div class="live-here-dot"></div>
+      </div>
+      <div class="map-label">
+        📍 &nbsp; Daska, Punjab, Pakistan &nbsp;·&nbsp;
+        <a href="https://maps.apple.com/place?coordinate=32.328307,74.370281&name=Maryam%20Latif%E2%80%99s%20Location&map=explore" target="_blank" style="color:#111; text-decoration:none; border-bottom:1px solid #aaa;">Open in Apple Maps</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <strong>Maryam Fatima</strong>
+  </footer>
+
+</div>
+
+</body>
+</html>
